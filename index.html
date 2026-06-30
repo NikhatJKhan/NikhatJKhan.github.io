@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikhat Khan — Researcher</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #2d1b4e;
+            --dark: #3d2a5c;
+            --accent: #7c5cbf;
+            --accent-light: #9b7dd4;
+            --text: #2c2c3e;
+            --text-light: #6b6b80;
+            --bg: #ffffff;
+            --bg-subtle: #f8f6fb;
+            --border: #e4dff0;
+            --shadow: rgba(45, 27, 78, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            font-size: 16px;
+            line-height: 1.65;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            padding: 0 2rem;
+        }
+
+        nav .nav-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 56px;
+        }
+
+        nav .nav-name {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--navy);
+            text-decoration: none;
+        }
+
+        nav .nav-links {
+            display: flex;
+            gap: 1.75rem;
+            list-style: none;
+        }
+
+        nav .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+            letter-spacing: 0.01em;
+        }
+
+        nav .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--navy);
+            margin: 5px 0;
+            transition: 0.3s;
+        }
+
+        /* Main content */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        /* Hero */
+        .hero {
+            padding-top: 8rem;
+            padding-bottom: 3rem;
+            display: flex;
+            gap: 2.5rem;
+            align-items: flex-start;
+        }
+
+        .hero-photo {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 3px solid var(--border);
+            margin-top: 0.5rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero .subtitle {
+            font-size: 1.05rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero .bio {
+            font-size: 1.05rem;
+            color: var(--text);
+            max-width: 680px;
+            line-height: 1.75;
+            margin-bottom: 1.75rem;
+        }
+
+        .hero-links {
+            display: flex;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.4rem 0.85rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .hero-links a:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: rgba(45, 106, 143, 0.04);
+        }
+
+        .hero-links svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Section headers */
+        .section-title {
+            font-family: 'Libre Baskerville', Georgia, serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 2rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+        }
+
+        .hero .bio a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .hero .bio a:hover {
+            text-decoration: underline;
+        }
+
+        /* Publications */
+        .pub-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pub-item:last-child {
+            border-bottom: none;
+        }
+
+        .pub-id {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pub-venue {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.15rem 0.5rem;
+            border-radius: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .venue-journal {
+            background: rgba(124, 92, 191, 0.1);
+            color: var(--accent);
+        }
+
+        .venue-preprint {
+            background: rgba(107, 107, 128, 0.1);
+            color: var(--text-light);
+        }
+
+        .venue-conference {
+            background: rgba(92, 140, 191, 0.1);
+            color: #5c6ebf;
+        }
+
+        .pub-title {
+            font-size: 0.95rem;
+            color: var(--text);
+            line-height: 1.55;
+        }
+
+        .pub-title strong {
+            color: var(--navy);
+            font-weight: 600;
+        }
+
+        .pub-journal {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-style: italic;
+            margin-top: 0.15rem;
+        }
+
+        .pub-link {
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .pub-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Patents */
+        .patent-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.925rem;
+        }
+
+        .patent-item:last-child {
+            border-bottom: none;
+        }
+
+        .patent-title {
+            font-style: italic;
+            color: var(--text);
+        }
+
+        .patent-detail {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 0.2rem;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-group h3 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            font-size: 0.8rem;
+            padding: 0.3rem 0.7rem;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* Education */
+        .edu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .edu-item:last-child {
+            border-bottom: none;
+        }
+
+        .edu-degree {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 0.95rem;
+        }
+
+        .edu-school {
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        .edu-detail {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .edu-date {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        /* Talks */
+        .talk-item {
+            padding: 0.6rem 0;
+            font-size: 0.925rem;
+            color: var(--text);
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .talk-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.85rem;
+            width: 5px;
+            height: 5px;
+            background: var(--accent-light);
+            border-radius: 50%;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #fff;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .hero-photo {
+                width: 140px;
+                height: 140px;
+            }
+
+            .hero-links {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav .nav-links {
+                display: none;
+                position: absolute;
+                top: 56px;
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, 0.97);
+                backdrop-filter: blur(12px);
+                flex-direction: column;
+                padding: 1rem 2rem;
+                border-bottom: 1px solid var(--border);
+                gap: 0.75rem;
+            }
+
+            nav .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .edu-item {
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 3rem 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+
+            .container {
+                padding: 0 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="nav-name">Nikhat Khan</a>
+            <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('active')" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#patents">Patents</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#activities">Activities</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="container">
+        <section class="hero">
+            <img src="photo.jfif" alt="Nikhat Khan" class="hero-photo">
+            <div class="hero-content">
+            <h1>Nikhat Khan</h1>
+            <div class="subtitle">PhD Candidate &middot; Electrical Engineering &middot; University of Virginia</div>
+            <p class="bio">
+                I am a PhD candidate in the <a href="https://engineering.virginia.edu/department/electrical-and-computer-engineering" target="_blank" rel="noopener">Department of Electrical and Computer Engineering</a> at the University of Virginia, advised by <a href="https://engineering.virginia.edu/faculty/nikhil-shukla" target="_blank" rel="noopener">Dr. Nikhil Shukla</a>. My research focuses on building solvers and computational frameworks that use coupled oscillator dynamics, stochastic sampling, and GPU-accelerated computing to tackle hard combinatorial optimization problems. I also study ferroelectric thin films for emerging non-volatile memory technologies.
+            </p>
+            <div class="hero-links">
+                <a href="mailto:yqr2yz@virginia.edu">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    Email
+                </a>
+                <a href="https://scholar.google.com" target="_blank" rel="noopener">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                    Google Scholar
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                    LinkedIn
+                </a>
+                <a href="CV_Nikhat_Khan.pdf" target="_blank">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    CV
+                </a>
+            </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Publications -->
+    <div class="container">
+        <section id="publications">
+            <h2 class="section-title">Publications</h2>
+
+            <div class="pub-item fade-in">
+                <div class="pub-id">[C1] <span class="pub-venue venue-preprint">Preprint</span></div>
+                <div class="pub-title"><strong>Khan, N.</strong>, Redding, R., and Shukla, N. &ldquo;Leveraging Population Dynamics to Steer Efficient Search in Large-Scale Combinatorial Optimization.&rdquo;</div>
+                <div class="pub-journal">arXiv preprint arXiv:2606.25203</div>
+            </div>
+
+            <div class="pub-item fade-in">
+                <div class="pub-id">[C2] <span class="pub-venue venue-journal">Journal</span></div>
+                <div class="pub-title"><strong>Khan, N.</strong>, Ekanayake, E. M. H. E. B., Casilli, N., Cassella, C., Theogarajan, L., and Shukla, N. &ldquo;Analyzing Parametric Oscillator Ising Machines through the Kuramoto Lens.&rdquo;</div>
+                <div class="pub-journal">Physical Review Applied 25(3), 034057. Preprint: arXiv:2510.24416</div>
+            </div>
+
+            <div class="pub-item fade-in">
+                <div class="pub-id">[C3] <span class="pub-venue venue-preprint">Preprint</span></div>
+                <div class="pub-title"><strong>Khan, N.</strong> and Shukla, N. &ldquo;New Best-Known Max-Cut Solution for the G63 Instance in the G-Set Benchmark.&rdquo;</div>
+                <div class="pub-journal">arXiv preprint arXiv:2510.21105, 2025</div>
+            </div>
+
+            <div class="pub-item fade-in">
+                <div class="pub-id">[C4] <span class="pub-venue venue-journal">Journal</span></div>
+                <div class="pub-title">Aronson, B.L., Gunay, E., Calderon, S., <strong>Khan, N.</strong>, Jaszewski, S.T., Lenox, M.K., Vega, F., Jacques, L., Heinrich, H.H., Shukla, N. and Trolier-McKinstry, S. &ldquo;Electrode chemistry impact on retention performance of ferroelectric hafnium zirconium oxide (Hf<sub>0.5</sub>Zr<sub>0.5</sub>O<sub>2&minus;x</sub>) capacitors.&rdquo;</div>
+                <div class="pub-journal">Journal of Applied Physics, 139(8), 2026</div>
+            </div>
+
+            <div class="pub-item fade-in">
+                <div class="pub-id">[C5] <span class="pub-venue venue-journal">Journal</span></div>
+                <div class="pub-title">Ekanayake, E. H., <strong>Khan, N.</strong>, &amp; Shukla, N. &ldquo;Configuring oscillator Ising machines as P-bit engines.&rdquo;</div>
+                <div class="pub-journal">Communications Physics, 2026</div>
+            </div>
+
+            <div class="pub-item fade-in">
+                <div class="pub-id">[C6] <span class="pub-venue venue-conference">Conference</span></div>
+                <div class="pub-title">Manyam, V. N., G. Deptuch, S. Gao, E. Tarpara, <strong>N. Khan</strong>, H. Chen, and G. Carini. &ldquo;Optimization of charge amplifier reset quiescent current in LArASIC.&rdquo;</div>
+                <div class="pub-journal">2021 IEEE Nuclear Science Symposium and Medical Imaging Conference (NSS/MIC), pp. 1-2. IEEE, 2021</div>
+            </div>
+        </section>
+
+        <!-- Patents -->
+        <section id="patents">
+            <h2 class="section-title">Patents</h2>
+
+            <div class="patent-item fade-in">
+                <div>Shukla, N., <strong>Khan, N.</strong>, and Orndorff, P. <span class="patent-title">Parallel Framework for Accelerating Combinatorial Optimization.</span></div>
+                <div class="patent-detail">U.S. patent application (non-provisional) 19/556,758, filed 4 Mar 2026; priority: U.S. Provisional 63/766,702 filed 4 Mar 2025.</div>
+            </div>
+
+            <div class="patent-item fade-in">
+                <div>Ihlefeld, J., Shukla, N., Aronson, B. L., <strong>Khan, N.</strong>, and Stevenson, S. <span class="patent-title">Ferroelectric Mixed Metal Oxide Films, Methods of Manufacture Thereof and Articles Comprising the Same.</span></div>
+                <div class="patent-detail">U.S. patent application (non-provisional), filed 24 Sep 2024; priority: U.S. Provisional 63/540,292, filed 25 Sep 2023.</div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills">
+            <h2 class="section-title">Technical Skills</h2>
+
+            <div class="skills-grid fade-in">
+                <div class="skill-group">
+                    <h3>Languages</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">C / C++</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">CUDA</span>
+                        <span class="skill-tag">VHDL</span>
+                        <span class="skill-tag">MATLAB</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h3>HPC &amp; Parallel Computing</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">MPI</span>
+                        <span class="skill-tag">SLURM</span>
+                        <span class="skill-tag">cuBLAS</span>
+                        <span class="skill-tag">cuDNN</span>
+                        <span class="skill-tag">Thrust</span>
+                        <span class="skill-tag">cuRAND</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h3>EDA &amp; Simulation</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Xilinx ISE</span>
+                        <span class="skill-tag">Vivado</span>
+                        <span class="skill-tag">HSPICE</span>
+                        <span class="skill-tag">Xyce</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h3>Protocols &amp; Interfaces</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Ethernet / UDP</span>
+                        <span class="skill-tag">I2C</span>
+                        <span class="skill-tag">SPI</span>
+                        <span class="skill-tag">SCPI</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h3>Hardware &amp; FPGA</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">NEXYS 4 Artix 7</span>
+                        <span class="skill-tag">TDC Design</span>
+                        <span class="skill-tag">ASIC Testing</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h3>Characterization</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Ferroelectric Measurements</span>
+                        <span class="skill-tag">MFM Capacitors</span>
+                        <span class="skill-tag">Cryogenic Testing</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section id="education">
+            <h2 class="section-title">Education</h2>
+
+            <div class="edu-item fade-in">
+                <div>
+                    <div class="edu-degree">PhD Candidate, Electrical Engineering</div>
+                    <div class="edu-school">University of Virginia, Charlottesville, VA</div>
+                    <div class="edu-detail">CGPA: 3.52/4.00 &middot; Advisor: Dr. Nikhil Shukla</div>
+                </div>
+                <div class="edu-date">Aug 2022 &ndash; Present</div>
+            </div>
+
+            <div class="edu-item fade-in">
+                <div>
+                    <div class="edu-degree">MTech, Electronics and Telecommunication Engineering</div>
+                    <div class="edu-school">Savitribai Phule Pune University (SPPU), Pune, India</div>
+                    <div class="edu-detail">CGPA: 9.21/10.00</div>
+                </div>
+                <div class="edu-date">Aug 2019 &ndash; May 2021</div>
+            </div>
+
+            <div class="edu-item fade-in">
+                <div>
+                    <div class="edu-degree">BE, Electronics and Telecommunication Engineering</div>
+                    <div class="edu-school">Savitribai Phule Pune University (SPPU), Pune, India</div>
+                    <div class="edu-detail">CGPA: 8.07/10.00</div>
+                </div>
+                <div class="edu-date">May 2016 &ndash; June 2019</div>
+            </div>
+        </section>
+
+        <!-- Activities -->
+        <section id="activities">
+            <h2 class="section-title">Activities</h2>
+
+            <div class="fade-in">
+                <div class="talk-item">Finalist, Judged Poster Competition, Research Computing Exhibition, University of Virginia, April 2026</div>
+                <div class="talk-item">International Workshop on Ising Machines (IISM), Chicago, Illinois, May 2025</div>
+                <div class="talk-item">IEEE International Symposium on Applications of Ferroelectric (ISAF), Cleveland, Ohio, July 2023</div>
+                <div class="talk-item">DOE sponsored 3DFeM EFRC Annual Retreat, Pennsylvania State University, August 2023</div>
+                <div class="talk-item">Vice President, ECE Graduate Council, University of Virginia, 2024 &ndash; Present</div>
+                <div class="talk-item">General Secretary, ECE Graduate Council, University of Virginia, 2023 &ndash; 2024</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact / Footer -->
+    <footer id="contact">
+        <div class="footer-links">
+            <a href="mailto:yqr2yz@virginia.edu">yqr2yz@virginia.edu</a>
+            <a href="tel:+14342271923">+1 434-227-1923</a>
+        </div>
+        <div>Department of Electrical and Computer Engineering, University of Virginia</div>
+        <div>C313, Thornton Hall, 351 McCormick Rd, VA 22904</div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        document.querySelectorAll('nav .nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
